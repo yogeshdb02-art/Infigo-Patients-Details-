@@ -1,0 +1,78 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1565c0"><title>Infigo Patient Contact</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f3f6fa;color:#17202a}header{background:#1565c0;color:#fff;padding:18px;position:sticky;top:0;z-index:5}header h2{margin:0 0 5px}.wrap{max-width:900px;margin:auto;padding:14px}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #0001}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;background:#edf5ff;padding:12px;border-radius:10px}.stat b{display:block;font-size:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}label{font-size:13px;font-weight:bold;display:block}input,select,textarea{width:100%;padding:11px;border:1px solid #ccd4dd;border-radius:8px;margin-top:5px}textarea{min-height:65px}.full{grid-column:1/-1}button,.btn{border:0;border-radius:8px;padding:11px 14px;margin:4px;background:#1565c0;color:white;font-weight:bold;text-decoration:none;display:inline-block}.green{background:#098b5b}.red{background:#d32f2f}.gray{background:#e8eef5;color:#17324d}.item{border:1px solid #dce3ea;border-radius:10px;padding:12px;margin:9px 0}.small{font-size:13px;color:#59636e;line-height:1.55}.hidden{display:none}@media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr 1fr 1fr}}
+</style></head><body>
+<header><h2>👁️ Infigo Patient Contact</h2><div>Free Eye Check-up • Eye Camp • Patient Follow-up</div></header>
+<div class="wrap">
+<div class="card"><div class="stats"><div class="stat"><b id="total">0</b>Total</div><div class="stat"><b id="interested">0</b>Interested</div><div class="stat"><b id="pending">0</b>Follow-up</div></div></div>
+
+<div class="card"><h3 id="formTitle">➕ New Patient</h3><form id="form"><div class="grid">
+<div><label>Patient Name *</label><input id="name" required></div><div><label>Mobile *</label><input id="mobile" type="tel" inputmode="numeric" required></div>
+<div><label>Age</label><input id="age" type="number" min="1" max="120"></div><div><label>Gender</label><select id="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div class="full"><label>Patient Type</label><select id="type" onchange="toggleCamp()"><option>Road/Public Contact</option><option>Outdoor Eye Camp Patient</option><option>Indoor Eye Camp Patient</option><option>Hospital/Clinic Referral</option><option>Doctor Referral</option><option>Other</option></select></div>
+<div id="doctorField" class="hidden"><label>Doctor Name</label><input id="doctorname" placeholder="Referring Doctor Name"></div>
+<div id="hospitalField" class="hidden"><label>Hospital / Clinic Name</label><input id="hospitalname" placeholder="Referring Hospital / Clinic Name"></div>
+<div id="camp1" class="hidden"><label>Camp Name</label><input id="campname"></div><div id="camp2" class="hidden"><label>Camp Location</label><input id="camplocation"></div><div id="camp3" class="hidden"><label>Camp Date</label><input id="campdate" type="date"></div>
+<div><label>Area / Locality</label><input id="area"></div><div><label>Occupation</label><input id="occupation"></div>
+<div class="full"><label>Eye Complaint</label><select id="complaint"><option>Routine Eye Check-up / सामान्य जांच</option><option>Blurred Vision / धुंधला दिखाई देना</option><option>Difficulty Seeing Far / दूर का कम दिखाई देना</option><option>Difficulty Seeing Near / पास का कम दिखाई देना</option><option>Headache / सिरदर्द</option><option>Eye Pain / आंखों में दर्द</option><option>Redness / लालिमा</option><option>Itching / खुजली</option><option>Watery Eyes / पानी आना</option><option>Dry Eyes / सूखापन</option><option>Burning / जलन</option><option>Eye Allergy / एलर्जी</option><option>Eye Discharge / डिस्चार्ज</option><option>Swelling / सूजन</option><option>Night Vision Problem / रात में कम दिखाई देना</option><option>Glare / रोशनी से परेशानी</option><option>Double Vision / दो-दो दिखाई देना</option><option>Floaters / काले धब्बे या जाल दिखना</option><option>Flashes of Light / चमक दिखना</option><option>Color Vision Problem / रंग पहचानने में परेशानी</option><option>Change in Spectacle Number / चश्मे का नंबर बदलना</option><option>Need New Spectacles / नया चश्मा</option><option>Cataract Suspected / मोतियाबिंद की आशंका</option><option>Glaucoma Suspected / ग्लूकोमा की आशंका</option><option>Diabetic Eye Problem / डायबिटीज से संबंधित समस्या</option><option>Eye Injury / आंख में चोट</option><option>Post Eye Surgery Follow-up / सर्जरी के बाद फॉलो-अप</option><option>Other / अन्य</option></select></div>
+<div><label>Last Eye Check-up</label><input id="lastcheck" type="date"></div><div><label>Free Check-up Interested?</label><select id="interest"><option>Yes</option><option>No</option><option>Maybe</option></select></div>
+<div><label>Preferred Visit Date</label><input id="visitdate" type="date"></div><div><label>Preferred Time</label><div style="display:flex;gap:6px">
+<select id="visitHour"><option value="">Hour</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+<select id="visitMinute"><option value="">Minute</option><option>00</option><option>15</option><option>30</option><option>45</option></select>
+<select id="visitAmPm"><option value="">AM/PM</option><option>AM</option><option>PM</option></select>
+</div></div>
+<div><label>Follow-up Status</label><select id="status"><option>New</option><option>Call Pending</option><option>Called</option><option>Visit Confirmed</option><option>Visited</option><option>Not Interested</option></select></div>
+<div class="full"><label>WhatsApp Message Language</label><select id="language">
+<option value="hi">Hindi / हिंदी</option><option value="mr">Marathi / मराठी</option><option value="en">English</option>
+<option value="gu">Gujarati / ગુજરાતી</option><option value="bn">Bengali / বাংলা</option><option value="ta">Tamil / தமிழ்</option>
+<option value="te">Telugu / తెలుగు</option><option value="kn">Kannada / ಕನ್ನಡ</option><option value="ml">Malayalam / മലയാളം</option>
+<option value="pa">Punjabi / ਪੰਜਾਬੀ</option><option value="ur">Urdu / اردو</option></select></div><div class="full"><label>Remarks</label><textarea id="remarks"></textarea></div></div>
+<button type="submit" id="saveBtn">💾 Save Contact</button><button type="button" class="gray" onclick="resetForm()">Clear</button></form></div>
+
+<div class="card"><h3>📋 Patient Records</h3><input id="search" placeholder="Name / mobile / area / complaint / patient type से search करें">
+<select id="typeFilter" onchange="render()">
+<option value="">All Patient Types</option>
+<option>Road/Public Contact</option>
+<option>Outdoor Eye Camp Patient</option><option>Indoor Eye Camp Patient</option>
+<option>Hospital/Clinic Referral</option>
+<option>Doctor Referral</option>
+<option>Other</option>
+</select>
+<div><button class="green" onclick="exportCSV()">📥 Excel/CSV Export</button><button class="red" onclick="deleteAll()">🗑️ Delete All</button></div><div id="list"></div></div>
+</div>
+<script>
+const KEY="infigo_patient_contacts_final";let records=JSON.parse(localStorage.getItem(KEY)||"[]"),editId=null;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function toggleCamp(){let type=$("type").value;let showCamp=["Outdoor Eye Camp Patient","Indoor Eye Camp Patient"].includes(type);["camp1","camp2","camp3"].forEach(x=>$(x).classList.toggle("hidden",!showCamp));$("doctorField").classList.toggle("hidden",type!=="Doctor Referral");$("hospitalField").classList.toggle("hidden",type!=="Hospital/Clinic Referral")}
+function resetForm(){editId=null;$("form").reset();$("saveBtn").textContent="💾 Save Contact";$("formTitle").textContent="➕ New Patient";toggleCamp()}
+function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+$("form").onsubmit=e=>{e.preventDefault();let x={id:editId||Date.now(),name:$("name").value,mobile:$("mobile").value,age:$("age").value,gender:$("gender").value,type:$("type").value,campname:$("campname").value,camplocation:$("camplocation").value,campdate:$("campdate").value,area:$("area").value,occupation:$("occupation").value,complaint:$("complaint").value,lastcheck:$("lastcheck").value,interest:$("interest").value,language:$("language").value,visitdate:$("visitdate").value,visittime:(($("visitHour").value&&$("visitMinute").value&&$("visitAmPm").value)?$("visitHour").value+":"+$("visitMinute").value+" "+$("visitAmPm").value:""),status:$("status").value,remarks:$("remarks").value};if(editId)records=records.map(r=>r.id===editId?x:r);else records.unshift(x);save();resetForm();alert(editId?"Updated":"Contact saved")}
+function whatsappLink(x){
+const n=x.name||"जी",c=x.complaint||"—",d=x.visitdate||"—",t=x.visittime||"";
+const sig=`\n\nधन्यवाद\nDubey Yogesh\nContact: 9022074701\nINFIGO EYECARE HOSPITAL\nTwin Tower, B Wing, 2, near Vijay Sales, Chintamani Vihar, Tirupati Nagar, Virar West, Vasai-Virar, Maharashtra 401303`;
+const msgs={
+hi:`नमस्ते ${n} जी,\n\nInfigo Eye Care Hospital की ओर से जानकारी:\n\nआपकी Eye Complaint: ${c}\nआपका Appointment: ${d} ${t}\n\nआपको पूरी Family का Free Eye Check-up Coupon दिया गया है। कृपया वह Coupon साथ में लाना अनिवार्य है।${sig}`,
+mr:`नमस्कार ${n} जी,\n\nInfigo Eye Care Hospital कडून माहिती:\n\nआपली डोळ्यांची तक्रार: ${c}\nआपली Appointment: ${d} ${t}\n\nआपल्याला संपूर्ण कुटुंबासाठी Free Eye Check-up Coupon देण्यात आले आहे. कृपया Coupon सोबत आणणे अनिवार्य आहे.${sig}`,
+en:`Hello ${n},\n\nGreetings from Infigo Eye Care Hospital.\n\nYour eye complaint: ${c}\nYour appointment: ${d} ${t}\n\nYou have been given a Free Eye Check-up Coupon for your entire family. Please bring the coupon with you; it is mandatory.${sig}`,
+gu:`નમસ્તે ${n} જી,\n\nInfigo Eye Care Hospital તરફથી માહિતી:\n\nતમારી આંખની ફરિયાદ: ${c}\nતમારી Appointment: ${d} ${t}\n\nતમને સમગ્ર પરિવાર માટે Free Eye Check-up Coupon આપવામાં આવ્યું છે. કૃપા કરીને Coupon સાથે લાવવો ફરજિયાત છે.${sig}`,
+bn:`নমস্কার ${n},\n\nInfigo Eye Care Hospital-এর পক্ষ থেকে তথ্য:\n\nআপনার চোখের সমস্যা: ${c}\nআপনার Appointment: ${d} ${t}\n\nআপনাকে পুরো পরিবারের জন্য Free Eye Check-up Coupon দেওয়া হয়েছে। অনুগ্রহ করে Coupon সঙ্গে নিয়ে আসুন; এটি বাধ্যতামূলক।${sig}`,
+ta:`வணக்கம் ${n},\n\nInfigo Eye Care Hospital சார்பாக தகவல்:\n\nஉங்கள் கண் குறைபாடு: ${c}\nஉங்கள் Appointment: ${d} ${t}\n\nஉங்கள் முழு குடும்பத்திற்கும் Free Eye Check-up Coupon வழங்கப்பட்டுள்ளது. தயவுசெய்து Coupon-ஐ கட்டாயம் கொண்டு வரவும்.${sig}`,
+te:`నమస్తే ${n},\n\nInfigo Eye Care Hospital నుండి సమాచారం:\n\nమీ కంటి సమస్య: ${c}\nమీ Appointment: ${d} ${t}\n\nమీ మొత్తం కుటుంబానికి Free Eye Check-up Coupon ఇవ్వబడింది. దయచేసి Coupon తప్పనిసరిగా వెంట తీసుకురండి.${sig}`,
+kn:`ನಮಸ್ಕಾರ ${n},\n\nInfigo Eye Care Hospital ನಿಂದ ಮಾಹಿತಿ:\n\nನಿಮ್ಮ ಕಣ್ಣಿನ ಸಮಸ್ಯೆ: ${c}\nನಿಮ್ಮ Appointment: ${d} ${t}\n\nನಿಮ್ಮ ಸಂಪೂರ್ಣ ಕುಟುಂಬಕ್ಕಾಗಿ Free Eye Check-up Coupon ನೀಡಲಾಗಿದೆ. ದಯವಿಟ್ಟು Coupon ಅನ್ನು ಕಡ್ಡಾಯವಾಗಿ ಜೊತೆಗೆ ತರಿರಿ.${sig}`,
+ml:`നമസ്കാരം ${n},\n\nInfigo Eye Care Hospital-ൽ നിന്നുള്ള അറിയിപ്പ്:\n\nനിങ്ങളുടെ കണ്ണിന്റെ പരാതി: ${c}\nനിങ്ങളുടെ Appointment: ${d} ${t}\n\nനിങ്ങളുടെ മുഴുവൻ കുടുംബത്തിനും Free Eye Check-up Coupon നൽകിയിട്ടുണ്ട്. ദയവായി Coupon നിർബന്ധമായും കൊണ്ടുവരുക.${sig}`,
+pa:`ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${n} ਜੀ,\n\nInfigo Eye Care Hospital ਵੱਲੋਂ ਜਾਣਕਾਰੀ:\n\nਤੁਹਾਡੀ ਅੱਖਾਂ ਦੀ ਸਮੱਸਿਆ: ${c}\nਤੁਹਾਡੀ Appointment: ${d} ${t}\n\nਤੁਹਾਨੂੰ ਪੂਰੇ ਪਰਿਵਾਰ ਲਈ Free Eye Check-up Coupon ਦਿੱਤਾ ਗਿਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ Coupon ਨਾਲ ਲਿਆਉਣਾ ਲਾਜ਼ਮੀ ਹੈ।${sig}`,
+ur:`السلام علیکم ${n}،\n\nInfigo Eye Care Hospital کی طرف سے معلومات:\n\nآپ کی آنکھ کی شکایت: ${c}\nآپ کی Appointment: ${d} ${t}\n\nآپ کو پوری فیملی کے Free Eye Check-up کے لیے Coupon دیا گیا ہے۔ براہِ کرم Coupon ساتھ لانا لازمی ہے۔${sig}`
+};
+let lang=x.language||"hi",msg=msgs[lang]||msgs.hi;
+return "https://wa.me/91"+String(x.mobile||"").replace(/\D/g,"")+"?text="+encodeURIComponent(msg)
+}
+
+function editRecord(id){let x=records.find(r=>r.id===id);if(!x)return;editId=id;for(let k of ["name","mobile","age","gender","type","language","campname","camplocation","campdate","area","occupation","complaint","lastcheck","interest","visitdate","status","remarks"])$(k).value=x[k]||"";$("saveBtn").textContent="✏️ Update Contact";$("formTitle").textContent="✏️ Edit Patient";toggleCamp();let tm=x.visittime||"";let mt=tm.match(/^(\\d{1,2}):(\\d{2})\\s*(AM|PM)$/i);$("visitHour").value=mt?mt[1]:"";$("visitMinute").value=mt?mt[2]:"";$("visitAmPm").value=mt?mt[3].toUpperCase():"";scrollTo({top:0,behavior:"smooth"})}
+function deleteRecord(id){if(confirm("Delete this patient record?")){records=records.filter(r=>r.id!==id);save()}}
+function deleteAll(){if(records.length&&confirm("Delete ALL patient records?")){records=[];save()}}
+$("search").oninput=render;
+function render(){let q=$("search").value.toLowerCase(),tf=$("typeFilter").value;let a=records.filter(x=>(x.name+" "+x.mobile+" "+x.area+" "+x.complaint+" "+x.type).toLowerCase().includes(q)&&(!tf||x.type===tf));$("total").textContent=records.length;$("interested").textContent=records.filter(x=>x.interest==="Yes").length;$("pending").textContent=records.filter(x=>["New","Call Pending","Called"].includes(x.status)).length;$("list").innerHTML=a.length?a.map(x=>`<div class="item"><b>${esc(x.name)}</b> — ${esc(x.mobile)}<div class="small">Type: ${esc(x.type)} | Age: ${esc(x.age||"-")} | Gender: ${esc(x.gender)}<br>Area: ${esc(x.area||"-")} | Complaint: ${esc(x.complaint)}<br>${["Outdoor Eye Camp Patient","Indoor Eye Camp Patient"].includes(x.type)?`Camp: ${esc(x.campname||"-")} | Location: ${esc(x.camplocation||"-")} | Date: ${esc(x.campdate||"-")}<br>`:""}Interest: ${esc(x.interest)} | Status: ${esc(x.status)}<br>Visit: ${esc(x.visitdate||"-")} ${esc(x.visittime||"")} | Remarks: ${esc(x.remarks||"-")}</div><a class="btn" href="tel:${esc(x.mobile)}">📞 Call</a><a class="btn green" target="_blank" href="${whatsappLink(x)}">💬 WhatsApp</a><button onclick="editRecord(${x.id})">✏️ Edit</button><button class="red" onclick="deleteRecord(${x.id})">🗑️ Delete</button></div>`).join(""):"<p class='small'>No patient records found.</p>"}
+function exportCSV(){if(!records.length)return alert("No records");let keys=["name","mobile","age","gender","type","language","campname","camplocation","campdate","area","occupation","complaint","lastcheck","interest","visitdate","status","remarks"],heads=["Name","Mobile","Age","Gender","Patient Type","Camp Name","Camp Location","Camp Date","Area","Occupation","Eye Complaint","Last Check-up","Interested","Visit Date","Visit Time","Status","Remarks"];let rows=records.map(x=>keys.map(k=>'"'+String(x[k]||"").replace(/"/g,'""')+'"').join(","));let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[heads.join(","),...rows].join("\n")],{type:"text/csv;charset=utf-8"}));a.download="Infigo_Patient_Contacts.csv";a.click()}
+render();
+</script></body></html>
